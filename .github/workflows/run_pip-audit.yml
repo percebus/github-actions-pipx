@@ -177,6 +177,19 @@ jobs:
           pip-audit_cli_arguments: ${{ inputs.pip-audit_cli_arguments }}
           continue-on-error: "true"
 
+      # TODO? Move to `scripts/pipx/install` ?
+      - name: GITHUB_ENV & GITHUB_PATH
+        run: |
+          _PIPX_HOME="${RUNNER_TEMP}/pipx"
+          _PIPX_BIN_DIR="${HOME}/.local/bin"
+
+          mkdir -p "${_PIPX_HOME}" "${_PIPX_BIN_DIR}"
+
+          echo "PIPX_HOME=${_PIPX_HOME}" >> "$GITHUB_ENV"
+          echo "PIPX_BIN_DIR=${_PIPX_BIN_DIR}" >> "$GITHUB_ENV"
+          echo "${_PIPX_BIN_DIR}" >> "$GITHUB_PATH"
+
+      #
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main
         if: ${{ inputs.release-requirements-file != '' }}
