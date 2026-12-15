@@ -89,7 +89,7 @@ jobs:
   # does dependency-review-action accomplish the same, and more?
   pip-audit:
     # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-    uses: percebus/github-actions-pipx/.github/workflows/run_pip-audit.yml@main
+    uses: ./.github/workflows/run_pip-audit.yml
     name: pipx
     with:
       # github-actions-common/.../checkout
@@ -111,7 +111,7 @@ jobs:
       continue-on-error: ${{ inputs.continue-on-error }}
 
   semgrep_ci:
-    uses: percebus/github-actions-pipx/.github/workflows/run_semgrep_ci.yml@main
+    uses: ./.github/workflows/run_semgrep_ci.yml
     name: pipx
     with:
       # github-actions-common/.../checkout
