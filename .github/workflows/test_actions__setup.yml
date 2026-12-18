@@ -1,4 +1,4 @@
-name: Test actions/install
+name: Test actions/setup
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
@@ -9,7 +9,8 @@ on:
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
+  queue: ${{ github.ref_name == 'main' && 'max' || 'default' }}
 
 permissions:
   contents: read
