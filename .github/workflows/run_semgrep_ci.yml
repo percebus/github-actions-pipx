@@ -131,19 +131,9 @@ jobs:
           pip_cli_options: ${{ inputs.pip_cli_options }}
           requirements-file: ${{ inputs.upgrade-requirements-file }}
 
-      # TODO? Move to `scripts/pipx/install` ?
-      - name: GITHUB_ENV & GITHUB_PATH
-        run: |
-          _PIPX_HOME="${RUNNER_TEMP}/pipx"
-          _PIPX_BIN_DIR="${HOME}/.local/bin"
+      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+      - uses: $/.github/actions/setup
 
-          mkdir -p "${_PIPX_HOME}" "${_PIPX_BIN_DIR}"
-
-          echo "PIPX_HOME=${_PIPX_HOME}" >> "$GITHUB_ENV"
-          echo "PIPX_BIN_DIR=${_PIPX_BIN_DIR}" >> "$GITHUB_ENV"
-          echo "${_PIPX_BIN_DIR}" >> "$GITHUB_PATH"
-
-      #
       # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
       - run: pipx run -- semgrep ci --config "${{ inputs.semgrep_config }}"
         name: semgrep ci

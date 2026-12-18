@@ -9,7 +9,8 @@ on:
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
+  queue: ${{ github.ref_name == 'main' && 'max' || 'single' }}
 
 permissions:
   contents: read
@@ -28,6 +29,9 @@ jobs:
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+      - uses: $/.github/actions/setup
+
+      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: $/.github/actions/install
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
@@ -42,9 +46,9 @@ jobs:
       max-parallel: 6
       matrix:
         python-version:
-          - "3.10"
-          - "3.11"
           - "3.12"
+          - "3.13"
+          - "3.14"
 
     name: python @ ${{ matrix.python-version }}
     steps:
@@ -58,6 +62,9 @@ jobs:
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+
+      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+      - uses: $/.github/actions/setup
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: $/.github/actions/install
@@ -88,15 +95,15 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      # - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main # TODO? or XXX?
+
+      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+      - uses: $/.github/actions/setup
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: $/.github/actions/install
         with:
           requirements-file: ./assets/examples/${{ matrix.example }}/requirements.pipx.txt
-
-      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-pip/.github/actions/freeze@main
 
       - name: pipx run
         run: pipx run -- ${{ matrix.example }} --help

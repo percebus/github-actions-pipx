@@ -9,19 +9,6 @@ inputs:
 runs:
   using: composite
   steps:
-    # TODO? Move to `scripts/pipx/install` ?
-    - name: GITHUB_ENV & GITHUB_PATH
-      shell: bash
-      run: |
-        _PIPX_HOME="${RUNNER_TEMP}/pipx"
-        _PIPX_BIN_DIR="${HOME}/.local/bin"
-
-        mkdir -p "${_PIPX_HOME}" "${_PIPX_BIN_DIR}"
-
-        echo "PIPX_HOME=${_PIPX_HOME}" >> "$GITHUB_ENV"
-        echo "PIPX_BIN_DIR=${_PIPX_BIN_DIR}" >> "$GITHUB_ENV"
-        echo "${_PIPX_BIN_DIR}" >> "$GITHUB_PATH"
-
     # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
     - run: cat ${{ inputs.requirements-file }}
       shell: bash
