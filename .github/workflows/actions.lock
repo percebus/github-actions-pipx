@@ -31,6 +31,10 @@ workflows:
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-pip@main'
         - 'percebus/github-actions-python@main'
+    '.github/workflows/test_actions__setup.yml':
+        - 'percebus/github-actions-common@main'
+        - 'percebus/github-actions-pip@main'
+        - 'percebus/github-actions-python@main'
     '.github/workflows/test_workflows__run_pip-audit.yml': []
     '.github/workflows/test_workflows__run_pip-audit_path.yml': []
     '.github/workflows/test_workflows__run_semgrep_ci.yml': []
@@ -60,7 +64,7 @@ dependencies:
         repo_id: 933782845
     'percebus/github-actions-pipx@main':
         ref: 'main'
-        commit: 'sha1-0ccc4077ec44553b860d85a69885131c7ea069c5'
+        commit: 'sha1-572a0b748c168f0005bb59dd7d5de9ee5b42cff8'
         owner_id: 5483088
         repo_id: 934490815
     'percebus/github-actions-python@main':

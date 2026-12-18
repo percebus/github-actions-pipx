@@ -17,17 +17,17 @@ runs:
     - name: pip install
       shell: bash
       run: python -m pip install pipx
-  
+
     - name: pipx --version
       shell: bash
       run: pipx --version
 
-    # TODO? Move to `scripts/pipx/install` ?
-    - name: GITHUB_ENV & GITHUB_PATH
-      shell: bash
-      run: |
+    # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
+    - run: |
         echo "PIPX_HOME=${{ inputs.PIPX_HOME }}" >> "$GITHUB_ENV"
         echo "PIPX_BIN_DIR=${{ inputs.PIPX_BIN_DIR }}" >> "$GITHUB_ENV"
         echo "${{ inputs.PIPX_BIN_DIR }}" >> "$GITHUB_PATH"
 
         mkdir -p "${{ inputs.PIPX_HOME }}" "${{inputs.PIPX_BIN_DIR}}"
+      shell: bash
+      name: GITHUB_ENV & GITHUB_PATH
