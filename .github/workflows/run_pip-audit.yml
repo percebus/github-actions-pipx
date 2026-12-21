@@ -170,15 +170,15 @@ jobs:
           requirements-file: ${{ inputs.upgrade-requirements-file }}
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+      - uses: $/.github/actions/setup
+
+      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main
         continue-on-error: true
         with:
           requirements-file: ${{ inputs.audit-requirements-file }}
           pip-audit_cli_arguments: ${{ inputs.pip-audit_cli_arguments }}
           continue-on-error: "true"
-
-      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: $/.github/actions/setup
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main
