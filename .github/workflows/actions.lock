@@ -19,6 +19,7 @@ workflows:
     '.github/workflows/run_semgrep_ci.yml':
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-pip@main'
+        - 'percebus/github-actions-pipx@main'
         - 'percebus/github-actions-python@main'
     '.github/workflows/run_semgrep_scan.yml':
         - 'percebus/github-actions-common@main'
