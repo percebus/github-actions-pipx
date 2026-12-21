@@ -26,10 +26,10 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      - uses: $/.github/actions/setup
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: $/.github/actions/setup
+      - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: $/.github/actions/install
@@ -61,10 +61,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      - uses: $/.github/actions/setup
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: $/.github/actions/setup
+      - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: $/.github/actions/install
@@ -72,6 +72,7 @@ jobs:
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pip/.github/actions/freeze@main
 
+  #
   requirements-file__matrix:
     needs: default
     runs-on: ubuntu-latest
@@ -95,10 +96,10 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      # - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main # TODO? or XXX?
+      - uses: $/.github/actions/setup
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: $/.github/actions/setup
+      - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: $/.github/actions/install
