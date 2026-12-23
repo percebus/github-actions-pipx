@@ -22,6 +22,8 @@ runs:
       shell: bash
       run: pipx --version
 
+    # - run: pipx ensurepath # TODO? or XXX?
+
     # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
     - run: |
         echo "PIPX_HOME=${{ inputs.PIPX_HOME }}" >> "$GITHUB_ENV"
