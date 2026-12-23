@@ -26,7 +26,7 @@ runs:
 
     # TODO? use gh-action-pip-audit? SEE: https://github.com/pypa/gh-action-pip-audit
     # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
-    - run: pipx run -- pip-audit --requirement ${{ inputs.requirements-file }} ${{ inputs.pip-audit_cli_arguments }}
+    - run: pip-audit --requirement ${{ inputs.requirements-file }} ${{ inputs.pip-audit_cli_arguments }}
       name: pip-audit -r ${{ inputs.requirements-file }}
       shell: bash
       continue-on-error: ${{ inputs.continue-on-error == 'true' }}
