@@ -162,8 +162,10 @@ jobs:
           pip_cli_options: ${{ inputs.pip_cli_options }}
           requirements-file: ${{ inputs.upgrade-requirements-file }}
 
+      # - run: pipx install pip-audit # TODO?
+
       # TODO? use gh-action-pip-audit? SEE: https://github.com/pypa/gh-action-pip-audit
       # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
       - run: pipx run -- pip-audit ${{ inputs.project_path }} ${{ inputs.pip-audit_cli_arguments }}
         name: pip-audit
-        continue-on-error: ${{ inputs.continue-on-error }}
+        continue-on-error: ${{ inputs.continue-on-error == true || inputs.continue-on-error == 'true' }}

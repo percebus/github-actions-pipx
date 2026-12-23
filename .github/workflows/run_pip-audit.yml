@@ -172,6 +172,8 @@ jobs:
           pip_cli_options: ${{ inputs.pip_cli_options }}
           requirements-file: ${{ inputs.upgrade-requirements-file }}
 
+      # - run: pipx install pip-audit # TODO?
+
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main
         continue-on-error: true
@@ -183,8 +185,8 @@ jobs:
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main
         if: ${{ inputs.release-requirements-file != '' }}
-        continue-on-error: ${{ inputs.continue-on-error }}
+        continue-on-error: ${{ inputs.continue-on-error == true || inputs.continue-on-error == 'true' }}
         with:
           requirements-file: ${{ inputs.release-requirements-file }}
           pip-audit_cli_arguments: ${{ inputs.pip-audit_cli_arguments }}
-          continue-on-error: ${{ inputs.continue-on-error && 'true' || 'false' }}
+          continue-on-error: ${{ (inputs.continue-on-error == true || inputs.continue-on-error == 'true') && 'true' || 'false' }}
