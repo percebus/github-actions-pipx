@@ -3,7 +3,8 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/always.yml': []
+    '.github/workflows/github.yml': []
+    '.github/workflows/prettier-check.yml': []
     '.github/workflows/pull_request.yml': []
     '.github/workflows/test_actions__install.yml':
         - 'percebus/github-actions-common@main'
