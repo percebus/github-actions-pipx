@@ -16,6 +16,7 @@ GitHub re-usable actions & workflows for `pipx`
 
 | action                                 | test                                                                                                                                                                                                                          |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`setup`](./.github/actions/setup)     | [![Test actions/setup](https://github.com/percebus/github-actions-pipx/actions/workflows/test_actions__setup.yml/badge.svg)](https://github.com/percebus/github-actions-pipx/actions/workflows/test_actions__setup.yml)       |
 | [`install`](./.github/actions/install) | [![Test actions/install](https://github.com/percebus/github-actions-pipx/actions/workflows/test_actions__install.yml/badge.svg)](https://github.com/percebus/github-actions-pipx/actions/workflows/test_actions__install.yml) |
 
 ### Workflows
