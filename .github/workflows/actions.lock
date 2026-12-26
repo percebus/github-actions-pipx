@@ -3,34 +3,10 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/always.yml': []
-    '.github/workflows/dependency-review.yml': []
+    '.github/workflows/github.yml': []
+    '.github/workflows/prettier-check.yml': []
     '.github/workflows/pull_request.yml': []
-    '.github/workflows/run_pip-audit.yml':
-        - 'percebus/github-actions-common@main'
-        - 'percebus/github-actions-pip@main'
-        - 'percebus/github-actions-pipx@main'
-        - 'percebus/github-actions-python@main'
-    '.github/workflows/run_pip-audit_path.yml':
-        - 'percebus/github-actions-common@main'
-        - 'percebus/github-actions-pip@main'
-        - 'percebus/github-actions-pipx@main'
-        - 'percebus/github-actions-python@main'
-    '.github/workflows/run_semgrep_ci.yml':
-        - 'percebus/github-actions-common@main'
-        - 'percebus/github-actions-pip@main'
-        - 'percebus/github-actions-pipx@main'
-        - 'percebus/github-actions-python@main'
-    '.github/workflows/run_semgrep_scan.yml':
-        - 'percebus/github-actions-common@main'
-        - 'percebus/github-actions-pip@main'
-        - 'percebus/github-actions-pipx@main'
-        - 'percebus/github-actions-python@main'
     '.github/workflows/test_actions__install.yml':
-        - 'percebus/github-actions-common@main'
-        - 'percebus/github-actions-pip@main'
-        - 'percebus/github-actions-python@main'
-    '.github/workflows/test_actions__run_pip-audit.yml':
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-pip@main'
         - 'percebus/github-actions-python@main'
@@ -38,8 +14,6 @@ workflows:
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-pip@main'
         - 'percebus/github-actions-python@main'
-    '.github/workflows/test_workflows__run_pip-audit.yml': []
-    '.github/workflows/test_workflows__run_pip-audit_path.yml': []
     '.github/workflows/test_workflows__run_semgrep_ci.yml': []
     '.github/workflows/test_workflows__run_semgrep_scan.yml': []
 dependencies:
@@ -55,7 +29,7 @@ dependencies:
         repo_id: 192625525
     'percebus/github-actions-common@main':
         ref: 'main'
-        commit: 'sha1-d5f6e6b0da1039b7f33794b0669f6bcf6543cb65'
+        commit: 'sha1-01ace4b5cf7cc60c2ec346596aae1257f619f1de'
         owner_id: 5483088
         repo_id: 909365451
         uses:
@@ -67,7 +41,7 @@ dependencies:
         repo_id: 933782845
     'percebus/github-actions-pipx@main':
         ref: 'main'
-        commit: 'sha1-562459ce86fe9bd9b9d9c2f23533de5c34021dfe'
+        commit: 'sha1-73e33f685bc4e16a9e5f3adb8057e57fc0fd6436'
         owner_id: 5483088
         repo_id: 934490815
     'percebus/github-actions-python@main':
