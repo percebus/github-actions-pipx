@@ -2,9 +2,15 @@ name: Dependencies Review & Audit
 
 on:
   workflow_call: # SRC: https://docs.github.com/en/actions/using-workflows/reusing-workflows
-    inputs:
+    secrets:
       # github-actions-common/.../checkout
       ssh-private-key:
+        description: SSH private key
+        required: false
+
+    inputs:
+      # github-actions-common/.../checkout
+      ssh-private-key: # XXX use secrets instead
         type: string
         description: SSH private key
         required: false
@@ -89,12 +95,12 @@ jobs:
   # does dependency-review-action accomplish the same, and more?
   pip-audit:
     # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-    uses: ./.github/workflows/run_pip-audit.yml
+    uses: percebus/github-actions-pip-audit/.github/workflows/scan.yml@main
     name: pipx
-    with:
+    secrets:
       # github-actions-common/.../checkout
-      ssh-private-key: ${{ inputs.ssh-private-key }}
-
+      ssh-private-key: ${{ secrets.ssh-private-key || inputs.ssh-private-key }}
+    with:
       # github-actions-python/.../setup
       python-version-file: ${{ inputs.python-version-file }}
       python-version: ${{ inputs.python-version }}
@@ -113,10 +119,10 @@ jobs:
   semgrep_ci:
     uses: ./.github/workflows/run_semgrep_ci.yml
     name: pipx
-    with:
+    secrets:
       # github-actions-common/.../checkout
-      ssh-private-key: ${{ inputs.ssh-private-key }}
-
+      ssh-private-key: ${{ secrets.ssh-private-key || inputs.ssh-private-key }}
+    with:
       # github-actions-python/.../setup
       python-version-file: ${{ inputs.python-version-file }}
       python-version: ${{ inputs.python-version }}

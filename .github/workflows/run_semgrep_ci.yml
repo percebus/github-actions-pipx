@@ -54,9 +54,15 @@ on:
       # NOTE: ^^^ semgrep
 
   workflow_call: # SRC: https://docs.github.com/en/actions/using-workflows/reusing-workflows
-    inputs:
+    secrets:
       # github-actions-common/.../checkout
       ssh-private-key:
+        description: SSH private key
+        required: false
+
+    inputs:
+      # github-actions-common/.../checkout
+      ssh-private-key: # XXX use secrets instead
         type: string
         description: SSH private key
         required: false
