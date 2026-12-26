@@ -4,7 +4,7 @@
   "description": "github re-usable actions & workflows for pipx",
   "main": "index.js",
   "scripts": {
-    "_prettier": "prettier .",
+    "_prettier": "npx prettier@latest .",
     "prettier:write": "npm run _prettier -- --write",
     "prettier:check": "npm run _prettier -- --check",
     "lint": "npm run prettier:check",
@@ -30,8 +30,5 @@
   "bugs": {
     "url": "https://github.com/percebus/github-actions-pipx/issues"
   },
-  "homepage": "https://github.com/percebus/github-actions-pipx#readme",
-  "devDependencies": {
-    "prettier": "^3.5.1"
-  }
+  "homepage": "https://github.com/percebus/github-actions-pipx#readme"
 }
