@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/github.yml
       - .github/workflows/**
+      - .github/actions/**
+      - .github/actions/**/*
   push:
     branches:
       - main
