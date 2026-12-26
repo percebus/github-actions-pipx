@@ -1,8 +1,14 @@
 # github-actions-pipx
 
-[![[C]ontinuous [I]ntegration](https://github.com/percebus/github-actions-pipx/actions/workflows/always.yml/badge.svg)](https://github.com/percebus/github-actions-pipx/actions/workflows/always.yml) [![Pull Request](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml/badge.svg?event=pull_request)](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml)
-
 [`LICENSE`](./LICENSE)
+
+GitHub re-usable actions & workflows for `pipx`
+
+- Pull Request
+  - [![Pull Request](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml/badge.svg?event=pull_request)](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml)
+- any
+  - [![prettier](https://github.com/percebus/github-actions-pipx/actions/workflows/prettier-check.yml/badge.svg)](https://github.com/percebus/github-actions-pipx/actions/workflows/prettier-check.yml)
+  - [![.github](https://github.com/percebus/github-actions-pipx/actions/workflows/github.yml/badge.svg)](https://github.com/percebus/github-actions-pipx/actions/workflows/github.yml)
 
 ## GitHub
 
