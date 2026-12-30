@@ -86,6 +86,7 @@ jobs:
           - poetry
           - pip-audit
           - uv
+          - misc1
 
     name: "-r ${{ matrix.example }}/requirements.pipx.txt"
     steps:
@@ -104,7 +105,7 @@ jobs:
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: $/.github/actions/install
         with:
-          requirements-file: ./assets/examples/${{ matrix.example }}/requirements.pipx.txt
+          requirements-file: ./python/pipx/${{ matrix.example }}/requirements.pipx.txt
 
       - name: pipx run
         run: pipx run -- ${{ matrix.example }} --help
