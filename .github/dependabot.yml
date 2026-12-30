@@ -18,10 +18,10 @@ updates:
 
   - package-ecosystem: "pip" # See documentation for possible values
     directory: "/" # Location of package manifests
-    exclude-paths: # XXX? do we want to maintain it?
-      - "python/"
-      - "python/**"
-      - "python/**/*"
+    # exclude-paths: # XXX? do we want to maintain it?
+    #   - "python/"
+    #   - "python/**"
+    #   - "python/**/*"
     schedule:
       interval: "weekly"
     cooldown:
