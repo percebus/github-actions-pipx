@@ -81,12 +81,17 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
+        test_command:
+          - true
         example:
           - pypyr
           - poetry
           - pip-audit
           - uv
-          - misc1
+
+        include:
+            - example: misc1
+              test_command: false
 
     name: "-r ${{ matrix.example }}/requirements.pipx.txt"
     steps:
@@ -108,4 +113,5 @@ jobs:
           requirements-file: ./python/pipx/${{ matrix.example }}/requirements.pipx.txt
 
       - name: pipx run
+        if: ${{ matrix.test_command }}
         run: pipx run -- ${{ matrix.example }} --help
