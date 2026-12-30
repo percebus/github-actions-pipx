@@ -90,8 +90,8 @@ jobs:
           - uv
 
         include:
-            - example: misc1
-              test_command: false
+          - example: misc1
+            test_command: false
 
     name: "-r ${{ matrix.example }}/requirements.pipx.txt"
     steps:
