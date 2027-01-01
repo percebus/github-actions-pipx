@@ -150,8 +150,8 @@ jobs:
       # XXX? it should work w/o it, no?
       # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
       - run: pipx install "${{ inputs.package }}"
-        name: pipx install
+        name: pipx install "${{ inputs.package }}"
 
       # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
       - run: pipx run -- ${{ inputs.package }} ${{ inputs.package_cli_options }}
-        name: pipx run
+        name: pipx run -- ${{ inputs.package }} ${{ inputs.package_cli_options }}

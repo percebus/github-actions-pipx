@@ -32,18 +32,6 @@ jobs:
       max-parallel: 6
       matrix:
         include:
-          - package: pip-audit
-            package_cli_options: --version
-
-          - package: "pip-audit<=3.0"
-            package_cli_options: --version
-
-          - package: "pip-audit==2.10.1"
-            package_cli_options: --version
-
-          - package: "pip-audit==2.9"
-            package_cli_options: --version
-
           - package: pyclean
             package_cli_options: --version
 
@@ -54,6 +42,28 @@ jobs:
             package_cli_options: --version
 
           - package: "pyclean==3.6.0"
+            package_cli_options: --version
+
+          #
+          - package: pip-audit
+            package_cli_options: --version
+
+          - package: pip-audit
+            package_cli_options: -r requirements.txt
+
+          - package: pip-audit
+            package_cli_options: -r requirements.upgrade.txt
+
+          - package: pip-audit
+            package_cli_options: -r python/pipx/misc/requirements.pipx.txt
+
+          - package: "pip-audit<=3.0"
+            package_cli_options: --version
+
+          - package: "pip-audit==2.10.1"
+            package_cli_options: --version
+
+          - package: "pip-audit==2.9"
             package_cli_options: --version
 
     name: pipx run
