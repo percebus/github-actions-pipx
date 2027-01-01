@@ -1,0 +1,2 @@
+# XXX? always upgrade?
+pipx>=1.22.0,<2.0

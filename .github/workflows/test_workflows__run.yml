@@ -1,0 +1,73 @@
+name: Test workflows/run
+
+on:
+  workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
+  queue: ${{ github.ref_name == 'main' && 'max' || 'single' }}
+
+permissions:
+  contents: read
+
+jobs:
+  default:
+    name: pipx run
+    uses: ./.github/workflows/run.yml
+    with:
+      package: pyclean
+      package_cli_options: .
+
+  #
+  package__matrix:
+    needs: default
+
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - package: pyclean
+            package_cli_options: --version
+
+          - package: "pyclean<=4.0"
+            package_cli_options: --version
+
+          - package: "pyclean==3.7.0"
+            package_cli_options: --version
+
+          - package: "pyclean==3.6.0"
+            package_cli_options: --version
+
+          #
+          - package: pip-audit
+            package_cli_options: --version
+
+          - package: pip-audit
+            package_cli_options: -r requirements.txt
+
+          - package: pip-audit
+            package_cli_options: -r requirements.upgrade.txt
+
+          - package: pip-audit
+            package_cli_options: -r python/pipx/misc1/requirements.pipx.txt
+
+          - package: "pip-audit<=3.0"
+            package_cli_options: --version
+
+          - package: "pip-audit==2.10.1"
+            package_cli_options: --version
+
+          - package: "pip-audit==2.9"
+            package_cli_options: --version
+
+    name: pipx run
+    uses: ./.github/workflows/run.yml
+    with:
+      package: ${{ matrix.package }}
+      package_cli_options: ${{ matrix.package_cli_options }}
