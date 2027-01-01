@@ -1,2 +1,1 @@
-# XXX? always upgrade?
-pipx>=1.16.7,<2.0
+-r requirements.upgrade.txt
