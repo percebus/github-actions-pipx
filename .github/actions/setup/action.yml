@@ -11,12 +11,18 @@ inputs:
     required: false
     default: "${HOME}/.local/bin"
 
+  package:
+    description: pypi entry
+    required: false
+    default: pipx
+
 runs:
   using: composite
   steps:
     - name: pip install
       shell: bash
-      run: python -m pip install pipx
+      # TODO? add pipx version
+      run: python -m pip install "${{ inputs.package }}"
 
     - name: pipx --version
       shell: bash
