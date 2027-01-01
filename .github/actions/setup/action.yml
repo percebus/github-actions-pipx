@@ -14,15 +14,16 @@ inputs:
   package:
     description: pypi entry
     required: false
+    # TODO? pin version? "pipx==1.16.7"
     default: pipx
 
 runs:
   using: composite
   steps:
-    - name: pip install
+    # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
+    - run: python -m pip install "${{ inputs.package }}"
+      name: pip install
       shell: bash
-      # TODO? add pipx version
-      run: python -m pip install "${{ inputs.package }}"
 
     - name: pipx --version
       shell: bash

@@ -37,12 +37,6 @@ on:
         description: Options to pass to the pip command
         required: false
         default: "--verbose"
-
-      upgrade-requirements-file:
-        type: string
-        description: Path to the requirements file
-        required: false
-        default: ./requirements.upgrade.txt
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       package:
@@ -98,12 +92,6 @@ on:
         description: Options to pass to the pip command
         required: false
         default: "--verbose"
-
-      upgrade-requirements-file:
-        type: string
-        description: Path to the requirements file
-        required: false
-        default: ./requirements.upgrade.txt
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       package:
@@ -142,7 +130,7 @@ jobs:
         if: ${{ inputs.pip_install-upgrade }}
         with:
           pip_cli_options: ${{ inputs.pip_cli_options }}
-          requirements-file: ${{ inputs.upgrade-requirements-file }}
+          requirements-file: ""
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
