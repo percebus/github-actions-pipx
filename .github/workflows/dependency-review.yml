@@ -116,11 +116,5 @@ jobs:
       # github-actions-common/.../checkout
       ssh-private-key: ${{ secrets.ssh-private-key }}
     with:
-      # github-actions-python/.../setup
-      python-version-file: ${{ inputs.python-version-file }}
-      python-version: ${{ inputs.python-version }}
-      architecture: ${{ inputs.architecture }}
-
       # github-actions-pip/.../install-upgrade
       pip_cli_options: ${{ inputs.pip_cli_options }}
-      upgrade-requirements-file: ${{ inputs.upgrade-requirements-file }}
