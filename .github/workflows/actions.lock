@@ -3,15 +3,9 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/dependency-review.yml': []
     '.github/workflows/github.yml': []
     '.github/workflows/prettier-check.yml': []
     '.github/workflows/pull_request.yml': []
-    '.github/workflows/run.yml':
-        - 'percebus/github-actions-common@main'
-        - 'percebus/github-actions-pip@main'
-        - 'percebus/github-actions-pipx@main'
-        - 'percebus/github-actions-python@main'
     '.github/workflows/test_actions__install.yml':
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-pip@main'
