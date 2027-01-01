@@ -3,9 +3,15 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/dependency-review.yml': []
     '.github/workflows/github.yml': []
     '.github/workflows/prettier-check.yml': []
     '.github/workflows/pull_request.yml': []
+    '.github/workflows/run.yml':
+        - 'percebus/github-actions-common@main'
+        - 'percebus/github-actions-pip@main'
+        - 'percebus/github-actions-pipx@main'
+        - 'percebus/github-actions-python@main'
     '.github/workflows/test_actions__install.yml':
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-pip@main'
@@ -14,8 +20,7 @@ workflows:
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-pip@main'
         - 'percebus/github-actions-python@main'
-    '.github/workflows/test_workflows__run_semgrep_ci.yml': []
-    '.github/workflows/test_workflows__run_semgrep_scan.yml': []
+    '.github/workflows/test_workflows__run.yml': []
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -41,7 +46,7 @@ dependencies:
         repo_id: 933782845
     'percebus/github-actions-pipx@main':
         ref: 'main'
-        commit: 'sha1-73e33f685bc4e16a9e5f3adb8057e57fc0fd6436'
+        commit: 'sha1-4873fcfd13a8005eb419a079ce6b6ce5c5d0b22e'
         owner_id: 5483088
         repo_id: 934490815
     'percebus/github-actions-python@main':

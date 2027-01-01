@@ -17,9 +17,11 @@ permissions:
 
 jobs:
   default:
+    name: pipx run
     uses: ./.github/workflows/run.yml
     with:
       package: pyclean
+      package_cli_options: .
 
   #
   package__matrix:
@@ -29,7 +31,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-         include:
+        include:
           - package: pip-audit
             package_cli_options: --version
 
@@ -41,15 +43,15 @@ jobs:
 
           - package: pyclean
             package_cli_options: --version
-  
+
           - package: "pyclean==3.7.0"
             package_cli_options: --version
-            
+
           - package: "pyclean==3.6.0"
             package_cli_options: --version
 
+    name: pipx run
     uses: ./.github/workflows/run.yml
-    name: pipx run ${{ matrix.package }} ${{ matrix.package_cli_options }}
     with:
       package: ${{ matrix.package }}
       package_cli_options: ${{ matrix.package_cli_options }}

@@ -121,8 +121,8 @@ permissions:
   contents: read
 
 jobs:
-  semgrep_scan:
-    name: scan
+  pipx_run:
+    name: ${{ inputs.package }}
     runs-on: ubuntu-latest
     steps:
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
@@ -154,4 +154,4 @@ jobs:
 
       # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
       - run: pipx run -- ${{ inputs.package }} ${{ inputs.package_cli_options }}
-        name: pipx run 
+        name: pipx run

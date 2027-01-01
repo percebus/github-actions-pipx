@@ -21,6 +21,6 @@ GitHub re-usable actions & workflows for `pipx`
 
 ### Workflows
 
-| workflow                                                         | test                                                                                                                                                                                                                                                           |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`dependency-review`](./.github/workflows/dependency-review.yml) | [![Pull Request](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml/badge.svg?event=pull_request)](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml)                                         |
+| workflow                                                         | test                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`dependency-review`](./.github/workflows/dependency-review.yml) | [![Pull Request](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml/badge.svg?event=pull_request)](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml) |
