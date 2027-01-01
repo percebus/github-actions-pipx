@@ -35,6 +35,9 @@ jobs:
           - package: pip-audit
             package_cli_options: --version
 
+          - package: "pip-audit<=3.0"
+            package_cli_options: --version
+
           - package: "pip-audit==2.10.1"
             package_cli_options: --version
 
@@ -42,6 +45,9 @@ jobs:
             package_cli_options: --version
 
           - package: pyclean
+            package_cli_options: --version
+
+          - package: "pyclean<=4.0"
             package_cli_options: --version
 
           - package: "pyclean==3.7.0"

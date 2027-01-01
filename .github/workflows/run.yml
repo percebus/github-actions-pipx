@@ -122,7 +122,7 @@ permissions:
 
 jobs:
   pipx_run:
-    name: ${{ inputs.package }}
+    name: ${{ inputs.package }} ${{ inputs.package_cli_options }}
     runs-on: ubuntu-latest
     steps:
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
