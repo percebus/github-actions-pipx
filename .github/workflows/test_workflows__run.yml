@@ -55,7 +55,7 @@ jobs:
             package_cli_options: -r requirements.upgrade.txt
 
           - package: pip-audit
-            package_cli_options: -r python/pipx/misc/requirements.pipx.txt
+            package_cli_options: -r python/pipx/misc1/requirements.pipx.txt
 
           - package: "pip-audit<=3.0"
             package_cli_options: --version

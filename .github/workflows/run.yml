@@ -147,11 +147,11 @@ jobs:
           pip_cli_options: ${{ inputs.pip_cli_options }}
           requirements-file: ${{ inputs.upgrade-requirements-file }}
 
-      # XXX? it should work w/o it, no?
+      # TODO? or XXX? it should work w/o it, no?
       # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
-      - run: pipx install "${{ inputs.package }}"
-        name: pipx install "${{ inputs.package }}"
+      # - run: pipx install "${{ inputs.package }}"
+      #   name: pipx install ${{ inputs.package }}
 
       # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
-      - run: pipx run -- ${{ inputs.package }} ${{ inputs.package_cli_options }}
+      - run: pipx run -- "${{ inputs.package }}" ${{ inputs.package_cli_options }}
         name: pipx run -- ${{ inputs.package }} ${{ inputs.package_cli_options }}

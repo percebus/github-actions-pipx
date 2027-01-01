@@ -21,6 +21,7 @@ GitHub re-usable actions & workflows for `pipx`
 
 ### Workflows
 
-| workflow                                                         | test                                                                                                                                                                                                                   |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`dependency-review`](./.github/workflows/dependency-review.yml) | [![Pull Request](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml/badge.svg?event=pull_request)](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml) |
+| workflow                                                         | test                                                                                                                                                                                                                    |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`run`](./.github/workflows/run.yml)                             | [![Test workflows/run](https://github.com/percebus/github-actions-pipx/actions/workflows/test_workflows__run.yml/badge.svg)](https://github.com/percebus/github-actions-pipx/actions/workflows/test_workflows__run.yml) |
+| [`dependency-review`](./.github/workflows/dependency-review.yml) | [![Pull Request](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml/badge.svg?event=pull_request)](https://github.com/percebus/github-actions-pipx/actions/workflows/pull_request.yml)  |
