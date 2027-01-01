@@ -138,14 +138,14 @@ jobs:
           architecture: ${{ inputs.architecture }}
 
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
-      - uses: percebus/github-actions-pipx/.github/actions/setup@main
-
-      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main # XXX? is it dangerous to upgrade pip itself?
         if: ${{ inputs.pip_install-upgrade }}
         with:
           pip_cli_options: ${{ inputs.pip_cli_options }}
           requirements-file: ${{ inputs.upgrade-requirements-file }}
+
+      # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+      - uses: percebus/github-actions-pipx/.github/actions/setup@main
 
       # TODO? or XXX? it should work w/o it, no?
       # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
