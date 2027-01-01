@@ -1,0 +1,55 @@
+name: Test workflows/run
+
+on:
+  workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
+  queue: ${{ github.ref_name == 'main' && 'max' || 'single' }}
+
+permissions:
+  contents: read
+
+jobs:
+  default:
+    uses: ./.github/workflows/run.yml
+    with:
+      package: pyclean
+
+  #
+  package__matrix:
+    needs: default
+
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+         include:
+          - package: pip-audit
+            package_cli_options: --version
+
+          - package: "pip-audit==2.10.1"
+            package_cli_options: --version
+
+          - package: "pip-audit==2.9"
+            package_cli_options: --version
+
+          - package: pyclean
+            package_cli_options: --version
+  
+          - package: "pyclean==3.7.0"
+            package_cli_options: --version
+            
+          - package: "pyclean==3.6.0"
+            package_cli_options: --version
+
+    uses: ./.github/workflows/run.yml
+    name: pipx run ${{ matrix.package }} ${{ matrix.package_cli_options }}
+    with:
+      package: ${{ matrix.package }}
+      package_cli_options: ${{ matrix.package_cli_options }}

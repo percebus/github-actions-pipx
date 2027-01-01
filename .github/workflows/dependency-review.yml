@@ -1,4 +1,4 @@
-name: Dependencies Review & Audit
+name: "Re-usable: Dependencies Review & Audit"
 
 on:
   workflow_call: # SRC: https://docs.github.com/en/actions/using-workflows/reusing-workflows
@@ -9,13 +9,6 @@ on:
         required: false
 
     inputs:
-      # github-actions-common/.../checkout
-      ssh-private-key: # XXX use secrets instead
-        type: string
-        description: SSH private key
-        required: false
-
-      #
       # NOTE: vvv github-actions-python/.../setup
       python-version-file:
         type: string
@@ -85,21 +78,20 @@ jobs:
   dependency-review:
     # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
     uses: percebus/github-actions-compliance/.github/workflows/dependency-review.yml@main
-    with:
-      ssh-private-key: ${{ inputs.ssh-private-key }}
+    secrets:
+      ssh-private-key: ${{ secrets.ssh-private-key }}
     permissions:
       contents: read
       pull-requests: read
 
-  # NOTE: is this job redundant?
-  # does dependency-review-action accomplish the same, and more?
+  #
   pip-audit:
     # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
     uses: percebus/github-actions-pip-audit/.github/workflows/scan.yml@main
     name: pipx
     secrets:
       # github-actions-common/.../checkout
-      ssh-private-key: ${{ secrets.ssh-private-key || inputs.ssh-private-key }}
+      ssh-private-key: ${{ secrets.ssh-private-key }}
     with:
       # github-actions-python/.../setup
       python-version-file: ${{ inputs.python-version-file }}
@@ -110,18 +102,19 @@ jobs:
       pip_cli_options: ${{ inputs.pip_cli_options }}
       upgrade-requirements-file: ${{ inputs.upgrade-requirements-file }}
 
-      # github-actions-pipx/.../run_pip-audit
+      # github-actions-pip-audit/.../scan
       pip-audit_cli_arguments: ${{ inputs.pip-audit_cli_arguments }}
       audit-requirements-file: ${{ inputs.audit-requirements-file }}
       release-requirements-file: ${{ inputs.release-requirements-file }}
       continue-on-error: ${{ inputs.continue-on-error }}
 
+  #
   semgrep_ci:
-    uses: ./.github/workflows/run_semgrep_ci.yml
-    name: pipx
+    uses: percebus/github-actions-semgrep/.github/workflows/ci.yml@main
+    name: semgrep
     secrets:
       # github-actions-common/.../checkout
-      ssh-private-key: ${{ secrets.ssh-private-key || inputs.ssh-private-key }}
+      ssh-private-key: ${{ secrets.ssh-private-key }}
     with:
       # github-actions-python/.../setup
       python-version-file: ${{ inputs.python-version-file }}
