@@ -40,7 +40,7 @@ dependencies:
         repo_id: 933782845
     'percebus/github-actions-pipx@main':
         ref: 'main'
-        commit: 'sha1-fbdc0df7ecd59feb953580c4278d76aa466786d3'
+        commit: 'sha1-89bb10c338759a0ff481fabbe2b0a893916813ad'
         owner_id: 5483088
         repo_id: 934490815
     'percebus/github-actions-python@main':
