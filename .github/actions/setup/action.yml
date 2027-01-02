@@ -12,7 +12,7 @@ inputs:
     default: "${HOME}/.local/bin"
 
   pipx-version:
-    description: PyPI entry
+    description: pipx --version
     required: false
     # TODO? pin version? "pipx==1.16.7"
     default: ""
