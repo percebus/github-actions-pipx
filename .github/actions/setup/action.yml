@@ -11,7 +11,7 @@ inputs:
     required: false
     default: "${HOME}/.local/bin"
 
-  pipx_version:
+  pipx-version:
     description: PyPI entry
     required: false
     # TODO? pin version? "pipx==1.16.7"
@@ -23,7 +23,7 @@ runs:
   using: composite
   steps:
     # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection # FIXME
-    - run: python -m pip install "pipx${{ inputs.pipx_version }}"
+    - run: python -m pip install "pipx${{ inputs.pipx-version }}"
       name: pip install
       shell: bash
 
